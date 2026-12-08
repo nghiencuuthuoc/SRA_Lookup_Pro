@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SRA Lookup Pro / PharmApp — Lời giới thiệu &amp; Hướng dẫn sử dụng</title>
+<style>
+  :root{
+    --blue:#1d4ed8; --blue-light:#eff6ff; --ink:#0f172a; --muted:#475569;
+    --line:#e2e8f0; --amber:#b45309; --amber-bg:#fffbeb; --green:#15803d; --green-bg:#f0fdf4;
+  }
+  * { box-sizing: border-box; }
+  body{
+    margin:0; font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:#f8fafc; line-height:1.65;
+  }
+  .wrap{ max-width:880px; margin:0 auto; padding:0 24px 80px; }
+  header.hero{
+    background:linear-gradient(135deg,#1d4ed8,#1e40af); color:#fff;
+    padding:56px 24px 64px; text-align:center;
+  }
+  header.hero .brand{ font-size:15px; letter-spacing:.06em; text-transform:uppercase; opacity:.85; margin-bottom:10px;}
+  header.hero h1{ font-size:32px; margin:0 0 14px; font-weight:800; }
+  header.hero p{ font-size:17px; max-width:620px; margin:0 auto; opacity:.95; }
+  nav.toc{
+    max-width:880px; margin:-32px auto 40px; background:#fff; border-radius:14px;
+    box-shadow:0 10px 30px rgba(15,23,42,.08); padding:18px 24px; display:flex; flex-wrap:wrap;
+    gap:8px 18px; font-size:14px;
+  }
+  nav.toc a{ color:var(--blue); text-decoration:none; font-weight:600; }
+  nav.toc a:hover{ text-decoration:underline; }
+  section{ margin:56px 0; }
+  h2{ font-size:24px; color:var(--ink); border-bottom:3px solid var(--blue-light); padding-bottom:10px; }
+  h2 .num{ color:var(--blue); margin-right:10px; }
+  h3{ font-size:18px; color:var(--ink); margin-top:28px; }
+  p{ color:var(--muted); font-size:15.5px; }
+  .lead{ font-size:17px; color:var(--ink); }
+  .card{
+    background:#fff; border:1px solid var(--line); border-radius:12px; padding:22px 24px;
+    margin:18px 0; box-shadow:0 1px 3px rgba(15,23,42,.04);
+  }
+  .card.tip{ border-left:5px solid var(--blue); }
+  .card.warn{ border-left:5px solid var(--amber); background:var(--amber-bg); }
+  .card.ok{ border-left:5px solid var(--green); background:var(--green-bg); }
+  figure{ margin:26px 0; text-align:center; }
+  figure img{
+    max-width:100%; border-radius:10px; border:1px solid var(--line);
+    box-shadow:0 8px 24px rgba(15,23,42,.10);
+  }
+  figcaption{ font-size:13.5px; color:var(--muted); margin-top:10px; }
+  .steps{ list-style:none; padding:0; counter-reset:step; }
+  .steps li{
+    counter-increment:step; position:relative; padding:4px 0 4px 46px; margin-bottom:18px;
+  }
+  .steps li::before{
+    content: counter(step); position:absolute; left:0; top:0;
+    width:32px; height:32px; border-radius:50%; background:var(--blue); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-weight:700; font-size:14px;
+  }
+  .steps li b{ color:var(--ink); }
+  .grid2{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:640px){ .grid2{ grid-template-columns:1fr; } }
+  .pill{
+    display:inline-block; background:var(--blue-light); color:var(--blue); font-size:12.5px;
+    font-weight:700; padding:3px 10px; border-radius:999px; margin-bottom:8px;
+  }
+  details{ background:#fff; border:1px solid var(--line); border-radius:10px; padding:14px 18px; margin:10px 0; }
+  summary{ cursor:pointer; font-weight:700; color:var(--ink); }
+  details p{ margin-top:10px; }
+  footer{ text-align:center; color:var(--muted); font-size:13.5px; padding:40px 0 10px; }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="brand">SRA Lookup Pro · PharmApp</div>
+  <h1>Một chỗ duy nhất để biết một hoạt chất<br>đã được cấp phép ở đâu trên thế giới</h1>
+  <p>Thay vì mở từng trang web của FDA, EMA, Thuỵ Sĩ, Ireland, Đan Mạch... và tự đối chiếu bằng
+  tay, công cụ này tra cứu giúp bạn trong vài giây — và xuất ngay thành hồ sơ sẵn sàng đính kèm.</p>
+</header>
+
+<nav class="toc">
+  <a href="#gioi-thieu">1. Giới thiệu</a>
+  <a href="#vi-sao">2. Vì sao nên dùng</a>
+  <a href="#bat-dau">3. Bắt đầu tra cứu</a>
+  <a href="#doc-ket-qua">4. Đọc kết quả</a>
+  <a href="#xuat-ho-so">5. Xuất hồ sơ</a>
+  <a href="#meo">6. Mẹo khai thác tối đa</a>
+  <a href="#hoi-dap">7. Hỏi đáp nhanh</a>
+</nav>
+
+<div class="wrap">
+
+<section id="gioi-thieu">
+  <h2><span class="num">1.</span>Lời giới thiệu</h2>
+  <p class="lead">Khi chuẩn bị hồ sơ đăng ký hoặc đánh giá một sản phẩm thuốc, một trong những câu
+  hỏi đầu tiên luôn là: <i>"Hoạt chất này đã được cơ quan quản lý dược uy tín nào trên thế giới cấp
+  phép lưu hành chưa?"</i> Trả lời câu hỏi đó theo cách thủ công — mở lần lượt từng trang web của
+  Mỹ, châu Âu, Thuỵ Sĩ, các nước Bắc Âu... rồi tự ghi chép, đối chiếu — có thể mất hàng giờ cho mỗi
+  hoạt chất, và rất dễ bỏ sót.</p>
+  <p><b>SRA Lookup Pro / PharmApp</b> được xây dựng để việc đó chỉ còn mất vài giây. Bạn gõ tên
+  hoạt chất, công cụ tự động tìm trong kho dữ liệu đã được tổng hợp và chuẩn hoá sẵn từ nhiều cơ
+  quan quản lý dược, rồi trình bày kết quả theo một định dạng thống nhất, dễ đọc, dễ lọc, và dễ
+  xuất ra thành hồ sơ.</p>
+  <div class="card ok">
+    Đây là tài liệu dành cho <b>người dùng cuối</b> — không đề cập đến kỹ thuật, mã nguồn hay cấu
+    trúc dữ liệu phía sau. Mục tiêu duy nhất: giúp bạn khai thác công cụ hiệu quả nhất có thể.
+  </div>
+</section>
+
+<section id="vi-sao">
+  <h2><span class="num">2.</span>Công cụ này giúp được gì cho công việc của bạn</h2>
+  <div class="grid2">
+    <div class="card">
+      <span class="pill">Tiết kiệm thời gian</span>
+      <p style="margin:0">Tra cứu cùng lúc nhiều cơ quan quản lý thay vì mở từng trang một. Một
+      lượt tìm kiếm có thể trả lời cho hàng chục quốc gia cùng lúc.</p>
+    </div>
+    <div class="card">
+      <span class="pill">Tìm nhiều hoạt chất một lần</span>
+      <p style="margin:0">Nhập cả một danh sách hoạt chất (mỗi tên một dòng, hoặc cách nhau bằng
+      dấu phẩy) thay vì tra từng cái — rất hữu ích khi rà soát cả một danh mục sản phẩm.</p>
+    </div>
+    <div class="card">
+      <span class="pill">Có hồ sơ chứng cứ ngay</span>
+      <p style="margin:0">Không chỉ xem kết quả trên màn hình — chọn dòng cần dùng và xuất ngay
+      thành Excel, CSV hoặc một "Evidence Pack" (PDF có mã QR xác minh) để đính kèm hồ sơ.</p>
+    </div>
+    <div class="card">
+      <span class="pill">Biết rõ việc gì chưa làm xong</span>
+      <p style="margin:0">Khi tra nhiều tên cùng lúc, công cụ tự báo tên nào chưa tìm thấy, để bạn
+      biết cần kiểm tra lại hoặc theo dõi tiếp vào lần sau — không bỏ sót âm thầm.</p>
+    </div>
+  </div>
+</section>
+
+<section id="bat-dau">
+  <h2><span class="num">3.</span>Bắt đầu tra cứu</h2>
+  <ol class="steps">
+    <li><b>Mở trang "Tra cứu".</b> Đây là màn hình mặc định khi mở công cụ.</li>
+    <li><b>Gõ tên hoạt chất (INN)</b> vào ô lớn phía trên. Có thể gõ một tên, hoặc nhiều tên — mỗi
+    tên một dòng, hoặc cách nhau bằng dấu phẩy.</li>
+    <li><b>(Không bắt buộc) Thu hẹp kết quả</b> bằng ô "Hàm lượng" hoặc "Dạng bào chế" nếu bạn chỉ
+    quan tâm một dạng cụ thể, ví dụ "500 mg" hoặc "viên nén".</li>
+    <li><b>(Không bắt buộc) Chọn cơ quan quản lý</b> muốn xem — nếu không chọn gì, công cụ tìm
+    trên tất cả các cơ quan đang có trong hệ thống.</li>
+    <li><b>Bấm "Tra cứu".</b> Kết quả hiện ra ngay bên dưới.</li>
+  </ol>
+  <figure>
+    <img src="user_guide_images/00_man_hinh_tim_kiem.jpg" alt="Màn hình tra cứu">
+    <figcaption>Màn hình tra cứu: gõ tên hoạt chất, chọn bộ lọc, rồi bấm "Tra cứu".</figcaption>
+  </figure>
+</section>
+
+<section id="doc-ket-qua">
+  <h2><span class="num">4.</span>Đọc kết quả như thế nào</h2>
+  <p>Sau khi tra cứu, màn hình hiện ra theo thứ tự từ tổng quan đến chi tiết:</p>
+  <figure>
+    <img src="user_guide_images/01_ket_qua_tim_kiem.jpg" alt="Kết quả tra cứu">
+    <figcaption>Ma trận tổng quan (bao nhiêu sản phẩm, ở cơ quan nào) và bảng danh sách bản ghi chi tiết bên dưới.</figcaption>
+  </figure>
+  <ul>
+    <li><b>Số cơ quan tìm thấy / tổng số</b> — cho biết hoạt chất này xuất hiện ở bao nhiêu cơ quan
+    quản lý trong tổng số cơ quan đang có dữ liệu.</li>
+    <li><b>Ma trận theo cơ quan</b> — mỗi ô là một con số: có bao nhiêu sản phẩm ở cơ quan đó, theo
+    hàm lượng/dạng bào chế. Màu nền của ô gợi ý tình trạng chung (còn hiệu lực/đã rút/tạm ngừng).</li>
+    <li><b>Bảng danh sách bản ghi</b> — chi tiết từng sản phẩm: tên thương mại, số đăng ký, chủ sở
+    hữu giấy phép, trạng thái, ngày cấp phép, và đường dẫn tới trang gốc của cơ quan quản lý để
+    bạn tự kiểm chứng.</li>
+    <li><b>Nhãn "Nguồn không chính thức"</b> — một vài dòng dữ liệu đến từ các trang tổng hợp
+    (aggregator), không phải chính cơ quan quản lý. Những dòng này vẫn hữu ích để tham khảo, nhưng
+    <b>không</b> thể dùng làm bằng chứng chính thức (xem mục 5).</li>
+  </ul>
+  <div class="card warn">
+    <b>Lưu ý quan trọng:</b> kết quả "tìm thấy" nghĩa là hoạt chất đó <b>đang có trong kho dữ liệu
+    hiện tại</b> của công cụ — không đồng nghĩa với "sản phẩm Việt Nam của bạn đủ điều kiện xếp vào
+    Nhóm 1". Mỗi kết quả đều có dòng ghi chú phạm vi áp dụng ngay bên dưới ma trận — nên đọc kỹ
+    trước khi dùng cho hồ sơ.</div>
+  <p>Ngược lại, <b>không tìm thấy</b> một hoạt chất không có nghĩa là hoạt chất đó chưa từng được
+  cấp phép ở đâu — có thể đơn giản là dữ liệu từ quốc gia đó chưa được đưa vào kho (kho dữ liệu
+  đang được mở rộng dần theo thời gian). Nếu bạn chắc chắn một hoạt chất phải có mặt mà không thấy,
+  hãy liên hệ đội hỗ trợ (mục 7) để được kiểm tra.</p>
+</section>
+
+<section id="xuat-ho-so">
+  <h2><span class="num">5.</span>Xuất hồ sơ để sử dụng</h2>
+  <p>Khi đã có kết quả, bạn có 3 cách để mang dữ liệu ra khỏi màn hình:</p>
+  <figure>
+    <img src="user_guide_images/02_chon_dong_va_xuat.jpg" alt="Chọn dòng và xuất dữ liệu">
+    <figcaption>Tick chọn các dòng cần dùng, rồi chọn cách xuất phù hợp ở phía dưới bảng.</figcaption>
+  </figure>
+  <ul>
+    <li><b>Tải CSV</b> — toàn bộ cột dữ liệu, phù hợp để mở bằng Excel hoặc đưa vào báo cáo nội bộ
+    nhanh.</li>
+    <li><b>Tải Excel (.xlsx)</b> — cùng dữ liệu như CSV, nhưng định dạng sẵn thành bảng tính có thể
+    chỉnh sửa, chia sẻ trực tiếp.</li>
+    <li><b>Tạo Evidence Pack</b> — chọn (tick) những dòng bạn muốn dùng làm bằng chứng chính thức
+    rồi bấm nút này. Công cụ sẽ tạo một bộ hồ sơ gồm: một file PDF trình bày đầy đủ (có mã QR để
+    xác minh sau này) và một file JSON đi kèm để lưu trữ/đối chiếu nội bộ. Chỉ dữ liệu từ các cơ
+    quan quản lý <b>chính thức</b> mới được đưa vào Evidence Pack — dòng "nguồn không chính thức"
+    sẽ tự động bị loại, kèm thông báo rõ ràng để bạn biết.</li>
+  </ul>
+  <div class="card tip">
+    <b>Vì sao nên dùng Evidence Pack thay vì chỉ chụp màn hình?</b> File PDF có mã QR và mã xác
+    minh riêng cho từng bộ hồ sơ — nếu sau này cần chứng minh dữ liệu chưa bị chỉnh sửa so với lúc
+    xuất ra, bạn có thể xác minh lại dễ dàng, thay vì chỉ có một ảnh chụp màn hình không kiểm
+    chứng được.</div>
+</section>
+
+<section id="meo">
+  <h2><span class="num">6.</span>Mẹo để khai thác tối đa công cụ</h2>
+  <details open>
+    <summary>Rà soát cả danh mục sản phẩm cùng lúc</summary>
+    <p>Thay vì tra từng hoạt chất một, hãy dán cả danh sách (mỗi tên một dòng) vào ô tìm kiếm. Sau
+    khi có kết quả, nhìn vào khung "Kết quả theo từng tên đã nhập" — tên nào hiện "chưa tìm thấy"
+    sẽ được đánh dấu màu cam, và bạn có thể tải ngay danh sách những tên đó thành một file riêng để
+    kiểm tra hoặc theo dõi vào lần sau.</p>
+    <figure>
+      <img src="user_guide_images/03_tim_nhieu_ten.jpg" alt="Tra cứu nhiều tên cùng lúc">
+      <figcaption>Một lượt tra cứu 2 tên: một tên có 11 kết quả, một tên "chưa tìm thấy" được đánh dấu rõ ràng.</figcaption>
+    </figure>
+  </details>
+  <details>
+    <summary>Dùng bộ lọc hàm lượng/dạng bào chế để đi thẳng vào sản phẩm cần so sánh</summary>
+    <p>Nếu bạn đã biết chính xác hàm lượng hoặc dạng bào chế sản phẩm của mình, hãy điền vào hai ô
+    lọc ngay khi tìm kiếm — danh sách kết quả sẽ thu gọn lại đúng những gì liên quan, đỡ phải lướt
+    qua hàng chục dòng không cần thiết.</p>
+  </details>
+  <details>
+    <summary>Luôn đọc dòng ghi chú phạm vi trước khi trích dẫn kết quả</summary>
+    <p>Dòng chữ nhỏ xuất hiện dưới ma trận và trong mọi file xuất ra nói rõ công cụ này chứng minh
+    điều gì (đã được cấp phép ở nước ngoài) và không chứng minh điều gì (không tự động nghĩa là đủ
+    điều kiện Nhóm 1 tại Việt Nam). Đọc kỹ dòng này mỗi lần dùng kết quả cho hồ sơ giúp tránh hiểu
+    nhầm với người duyệt hồ sơ.</p>
+  </details>
+  <details>
+    <summary>Ưu tiên nguồn chính thức khi cần làm bằng chứng</summary>
+    <p>Những dòng không có nhãn "nguồn không chính thức" là dữ liệu lấy trực tiếp từ chính cơ quan
+    quản lý dược — đây là những dòng nên ưu tiên khi chọn để đưa vào Evidence Pack.</p>
+  </details>
+</section>
+
+<section id="hoi-dap">
+  <h2><span class="num">7.</span>Hỏi đáp nhanh</h2>
+  <details>
+    <summary>Tôi tìm một hoạt chất mà tôi chắc chắn đã được cấp phép ở Mỹ/châu Âu, nhưng không thấy kết quả — vì sao?</summary>
+    <p>Kho dữ liệu của công cụ được mở rộng dần theo thời gian, không phải tất cả các quốc gia đều
+    đã có mặt cùng lúc. Không thấy kết quả không có nghĩa là hoạt chất đó chưa từng được cấp phép ở
+    đâu — chỉ có nghĩa dữ liệu đó chưa (hoặc chưa kịp) được đưa vào kho. Hãy báo lại cho đội hỗ trợ
+    để được ưu tiên kiểm tra, hoặc thử lại sau một thời gian khi kho dữ liệu được cập nhật thêm.</p>
+  </details>
+  <details>
+    <summary>Kết quả "tìm thấy" có đủ để nộp hồ sơ đăng ký không?</summary>
+    <p>Kết quả cho biết hoạt chất/sản phẩm đó đã được một cơ quan quản lý nước ngoài cấp phép lưu
+    hành — đây là một phần bằng chứng hữu ích, nhưng không tự động chứng minh sản phẩm của bạn tại
+    Việt Nam có cùng công thức, quy trình sản xuất hay tiêu chuẩn kiểm nghiệm với sản phẩm nước
+    ngoài đó. Phần đó vẫn cần hồ sơ kỹ thuật từ nhà sản xuất như thường lệ.</p>
+  </details>
+  <details>
+    <summary>File Evidence Pack nên lưu ở đâu?</summary>
+    <p>Lưu cả 2 file (PDF và JSON) cùng một chỗ, đặt tên theo sản phẩm/hoạt chất để dễ tìm lại khi
+    cần đính kèm hồ sơ hoặc trả lời thắc mắc của người duyệt sau này.</p>
+  </details>
+  <details>
+    <summary>Tôi cần hỗ trợ thêm thì liên hệ ai?</summary>
+    <p>Liên hệ người quản trị công cụ trong đội của bạn để được hỗ trợ thêm hoặc đề xuất bổ sung
+    nguồn dữ liệu mới.</p>
+  </details>
+</section>
+
+</div>
+<footer>SRA Lookup Pro / PharmApp — Tài liệu dành cho người dùng cuối · Cập nhật 2026-12-08</footer>
+</body>
+</html>
